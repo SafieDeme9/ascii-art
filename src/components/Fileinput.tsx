@@ -7,6 +7,7 @@ export default function Fileinput() {
   const [image, setImage] = useState<ImageFile>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // const [asciiArt, setAsciiArt] = useState<string | null>(null);
 
   const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
@@ -66,6 +67,70 @@ export default function Fileinput() {
     }
   };
 
+  /* const handleConvert = async () => {
+    if (!preview) return;
+
+    try {
+      const art = new AsciiArt({
+        filepath: preview,
+        width: 80,
+      });
+
+      const rendered = await art.write();
+      setAsciiArt(rendered);
+    } catch (err) {
+      setError("Conversion failed");
+    }
+  };
+
+  const handleDownload = () => {
+    if (!asciiArt) return;
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+      setError("Canvas not supported");
+      return;
+    }
+
+    const lines = asciiArt.split("\n");
+
+    const fontSize = 12;
+    const fontFamily = "Courier New, monospace";
+    ctx.font = `${fontSize}px ${fontFamily}`;
+
+    const lineHeight = fontSize * 1.2;
+    const maxWidth = Math.max(
+      ...lines.map((line) => ctx.measureText(line).width)
+    );
+
+    canvas.width = maxWidth + 20;
+    canvas.height = lines.length * lineHeight + 20;
+
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "black";
+    ctx.font = `${fontSize}px ${fontFamily}`;
+
+    lines.forEach((line, i) => {
+      ctx.fillText(line, 10, 10 + (i + 1) * lineHeight);
+    });
+
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "ascii-art.png";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+  };
+*/
   return (
     <div className="p-4">
       {error && <ErrorMessage>{error}</ErrorMessage>}
@@ -105,9 +170,8 @@ export default function Fileinput() {
               className="max-w-xs max-h-64 rounded-lg shadow-md"
             />
             <button
-              type="button"
               onClick={handleRemoveImage}
-              className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center 
+              className="absolute top-2 right-2 bg-red-500 text-red rounded-full w-8 h-8 flex items-center 
               justify-center hover:bg-red-600"
               title="Delete"
             >
@@ -124,10 +188,10 @@ export default function Fileinput() {
       {image && (
         <div className="mt-6">
           <button
-            onClick={() => console.log("Upload image:", image)}
+            //onClick={handleDownload}
             className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded"
           >
-            Upload image
+            Convert to ASCII
           </button>
         </div>
       )}
